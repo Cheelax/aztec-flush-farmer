@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  farmer:
+    build: .
+    restart: always
+    environment:
+      - RPC_URL=${RPC_URL}
+      - PRIVATE_KEY=${PRIVATE_KEY}
+      - FLUSH_INTERVAL_SEC=${FLUSH_INTERVAL_SEC:-300}
+      - AUTO_CLAIM=${AUTO_CLAIM:-false}
+      - CLAIM_THRESHOLD=${CLAIM_THRESHOLD:-1000}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
